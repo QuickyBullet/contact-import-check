@@ -1,0 +1,6 @@
+﻿id,name,email,company,reason
+S03,Sam Rivera,office@example.org,River Studio,Different details share this email in the incoming file.
+S07,Jamie Patel,office@example.org,River Studio,Different details share this email in the incoming file.
+S08,Nora Lee,nora@example.org,Juniper Works,Details differ from current record C002. Keep it unchanged.
+S09,June Park,,Forest Print,Missing email. Ask for a contact address.
+S11,Sol Reyes,sol@@example.org,Amber House,Email format needs a manual check.

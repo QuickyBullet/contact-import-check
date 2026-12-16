@@ -1,0 +1,13 @@
+﻿id,name,email,company,decision,reason
+S01,Emery Hall,emery@example.org,Meadow Goods,Ready,New email with no conflicting details.
+S02,Avery Stone,AVERY@example.org,Delta Paper,Skip,Already present as C001.
+S03,Sam Rivera,office@example.org,River Studio,Review,Different details share this email in the incoming file.
+S04,Eden Carter,eden@example.org,Maple Goods,Ready,New email with no conflicting details.
+S05,Emery Hall,emery@example.org,Meadow Goods,Skip,Same details as incoming row S01.
+S06,Dev Patel,dev@example.org,Indigo Slate,Skip,Already present as C003.
+S07,Jamie Patel,office@example.org,River Studio,Review,Different details share this email in the incoming file.
+S08,Nora Lee,nora@example.org,Juniper Works,Review,Details differ from current record C002. Keep it unchanged.
+S09,June Park,,Forest Print,Review,Missing email. Ask for a contact address.
+S10,Alex Rose,alex+shop@example.org,East Street,Ready,New email with no conflicting details.
+S11,Sol Reyes,sol@@example.org,Amber House,Review,Email format needs a manual check.
+S12,Emery Hall,eh@example.org,Northfield Design,Ready,New email with no conflicting details.

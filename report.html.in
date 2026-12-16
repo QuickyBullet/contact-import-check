@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Contact import review · Matthew P.</title>
+<style>
+:root{font:16px/1.5 system-ui, sans-serif;color:#193331;background:#f6f7f2;--muted:#516965;--rule:#d6e0db;--green:#036554}
+*{box-sizing:border-box}body{margin:0}main,footer{max-width:1120px;width:92%;margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.82rem;font-weight:600}header{padding:24px 0 18px;border-bottom:1px solid var(--rule)}
+strong{letter-spacing:.08em;font-size:.76rem;text-transform:uppercase}
+header strong::before{content:"✓";display:inline-block;padding:1px 6px;color:white;background:var(--green);border-radius:5px;margin-right:9px}
+h1{font:normal clamp(2.2rem,5.4vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:30px 0 10px}
+p{margin:0;color:var(--muted);max-width:74ch}section{margin:23px 0 18px}fieldset{border:none;padding:0;margin:0;min-width:0}legend{padding:0;font-size:.84rem;font-weight:650;margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{position:relative;cursor:pointer;background:#fff;border:1px solid var(--rule);padding:14px 18px 15px;display:grid;gap:2px;border-radius:12px;font-size:.92rem;font-weight:650}
+input{position:absolute;right:12px;top:14px;accent-color:var(--green);width:16px;height:16px}
+label:hover{border-color:var(--green)}label:has(:focus-visible){outline:3px solid #5298c6;outline-offset:2px}
+label:has(:checked){background:#133f39;color:white;border-color:#133f39}label:has(:checked) small{color:#e0efea}
+label b{font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1.2}
+small{display:block;color:var(--muted);font-size:.81rem;font-weight:400}label small{margin-top:3px}
+main:has(#ready:checked) tr[data-outcome]:not([data-outcome=ready]),main:has(#skip:checked) tr[data-outcome]:not([data-outcome=skip]),main:has(#review:checked) tr[data-outcome]:not([data-outcome=review]){display:none}
+.sheet{border:1px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:.91rem;table-layout:fixed;text-align:left}
+td,th{padding:13px 16px;border-bottom:1px solid #e2e9e5;overflow-wrap:anywhere}
+th{background:#e8eeea;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+th:nth-child(1){width:8%}th:nth-child(2){width:25%}th:nth-child(3){width:19%}th:nth-child(4){width:13%}
+tr:last-child td{border-bottom:0}td:first-child{font: .83rem ui-monospace,monospace;color:var(--muted)}
+td:last-child{font-size:.87rem}td span{font-size:.8rem;border-radius:5px;padding:4px 9px;font-weight:650}
+.ready{background:#d7f3e6;color:#04543c}.review{background:#ffeabb;color:#744008}.skip{background:#e8eef8;color:#354d72}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:20px 0 30px;font-size:.87rem}
+aside b{display:block;margin-bottom:4px;color:#193331}
+footer{padding:15px 0 30px;border-top:1px solid var(--rule);color:var(--muted);font-weight:400}
+@media(max-width:800px){.choices,aside{grid-template-columns:1fr 1fr;gap:9px}label{padding:12px}input{top:10px;right:9px}aside{grid-template-columns:1fr}
+table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px 7px;border-bottom:1px solid var(--rule)}
+td{padding:0;border:0}td:first-child{grid-column:1;grid-row:1}td:nth-child(4){grid-column:2;grid-row:1}td:nth-child(2),td:nth-child(3),td:last-child{grid-column:1/-1}td:last-child{color:var(--muted);margin-top:3px}}
+@media print{body{background:white}main,footer{width:100%}input{display:none}label:has(:checked){background:white;color:#193331}label:has(:checked) small{color:var(--muted)}tr[data-outcome]{display:table-row!important;break-inside:avoid}td,th{font-size:10pt;padding:6px}h1{font-size:26pt}.choices{grid-template-columns:repeat(4,1fr)}}
+</style>
+<main>
+<header><strong>Contact import review</strong><span>$origin</span></header>
+<h1>Which contacts can we add?</h1>
+<p>All $total incoming rows have a decision. Only the $ready marked ready go into the proposed import. Existing contacts stay unchanged.</p>
+<section>
+<fieldset><legend>Filter by decision</legend>
+<div class="choices">
+<label><input type="radio" id="all" name="view" checked>All rows<b>$total</b><small>Original row IDs</small></label>
+<label><input type="radio" id="ready" name="view">Ready<b>$ready</b><small>Proposed additions</small></label>
+<label><input type="radio" id="skip" name="view">Skip<b>$skip</b><small>Matching records</small></label>
+<label><input type="radio" id="review" name="view">Review<b>$review</b><small>Needs a decision</small></label>
+</div></fieldset>
+</section>
+<div class="sheet">
+<table aria-label="Incoming rows and decisions">
+<thead><tr><th>Row</th><th>Contact</th><th>Company</th><th>Decision</th><th>Reason</th></tr></thead>
+<tbody>$rows</tbody>
+</table>
+</div>
+<aside><p><b>How we compare</b>We ignore email case and surrounding spaces. Names and companies must agree after adjusting case and spacing. A name alone never establishes a match.</p>
+<p><b>What needs a human decision</b>Check shared inboxes, changed details and incomplete addresses against the source. The format check cannot confirm email ownership or delivery.</p></aside>
+</main>
+<footer><span>Matthew P. · Independent demonstration</span><span>Offline preview · No CRM changes</span></footer>
+</html>
