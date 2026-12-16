@@ -1,0 +1,17 @@
+# Keep personal exports and generated reports out of version control.
+*
+!/.gitignore
+!/README.md
+!/check.py
+!/test_check.py
+!/report.html.in
+!/docs/
+!/docs/overview.png
+!/example/
+!/example/current.csv
+!/example/incoming.csv
+!/preview/
+!/preview/decisions.csv
+!/preview/ready.csv
+!/preview/report.html
+!/preview/review.csv
