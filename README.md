@@ -2,7 +2,7 @@
 
 Sam and Jamie share an office inbox. If you remove duplicates by email alone, one of them disappears. This check sets both aside so you can decide what to keep.
 
-**[All eight automation projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md)** · [Inventory Import Preflight](projects/inventory-import-preflight) · [Lead Form Receipt Check](projects/lead-form-receipt-check)
+**[Explore all automation projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md)** · [Inventory Import Preflight](projects/inventory-import-preflight) · [Lead Form Receipt Check](projects/lead-form-receipt-check)
 
 ## Check five files on your own device
 
