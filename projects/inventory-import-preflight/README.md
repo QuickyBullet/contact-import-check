@@ -6,6 +6,16 @@ This Python tool checks a store's fictional catalog against a stock-change CSV *
 
 [Browse all eight projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md) · [Automated checks](https://github.com/QuickyBullet/contact-import-check/actions/workflows/inventory-import-preflight.yml)
 
+## Did the stock update stick?
+
+[Check the two proposed updates against a later export](examples/stock-check.csv). SKU 0074 now shows zero as expected. TEE-L was meant to change from 11 to 13, but the later export shows 12. Check for intervening sales or adjustments before taking action. A difference alone cannot tell you why the count changed.
+
+Run this from the project folder. Keep the original catalog and changes file. Omit `--after` for a before-and-after checklist with pending results. Supply a fresh catalog with the same columns to check the counts. The tool never edits stock. Import SKU columns as text to preserve leading zeros.
+
+```sh
+python stock_followup.py examples/catalog.csv examples/changes.csv --after examples/later-catalog.csv --out recount
+```
+
 ## Try the real sample
 
 Python 3.11+; no third-party dependencies or live store access.
