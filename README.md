@@ -2,6 +2,8 @@
 
 Sam and Jamie share an office inbox. If you remove duplicates by email alone, one of them disappears. This check sets both aside so you can decide what to keep.
 
+**[All eight automation projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md)** · [Inventory Import Preflight](projects/inventory-import-preflight) · [Lead Form Receipt Check](projects/lead-form-receipt-check)
+
 ![Contact list cleanup with four proposed additions, three matches and five rows for review](docs/overview.png)
 
 See [the five rows worth checking](preview/review.csv) right on GitHub. For the interactive version, choose **Code → Download ZIP**, extract it and open `preview/report.html` in a recent browser. Select **Review** to see the shared inbox. The report works offline with fictional contacts. No account or installation is needed to view it.

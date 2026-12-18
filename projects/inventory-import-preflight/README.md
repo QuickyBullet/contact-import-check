@@ -1,0 +1,32 @@
+# Inventory Import Preflight
+
+One stock file says a mug has four units. Another line says nine. Sorting the file should not decide how many your store can sell.
+
+This Python tool checks a store's fictional catalog against a stock-change CSV **before** any update. Exact SKU strings stay intact, repeated product updates are held, and a stale expected stock count is flagged rather than overwritten.
+
+[Browse all eight projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md) · [Automated checks](https://github.com/QuickyBullet/contact-import-check/actions/workflows/inventory-import-preflight.yml)
+
+## Try the real sample
+
+Python 3.11+; no third-party dependencies or live store access.
+
+From the repository root, enter the project folder first.
+
+```sh
+cd projects/inventory-import-preflight
+python preflight.py examples/catalog.csv examples/changes.csv --out output
+python -m unittest -v
+```
+
+Open [the sample report](examples/report.html) locally or inspect [the decision file](examples/decisions.csv). Eight incoming rows produce two ready candidates, five review rows and one unchanged row. SKUs 0074 and 74 are distinct; zero stock remains valid. Applying the two ready rows to a copy of the catalog and repeating the same check produces no further proposed changes.
+
+Output:
+- `ready.csv` — only candidates for review and import; SKU is text and must be imported as text to preserve leading zeros.
+- `decisions.csv` and `decisions.json` — reason for every input row. The CSV protects formula-like invalid values; JSON preserves raw values.
+- `report.html` — offline summary.
+
+## Scope
+
+Inputs have the exact headers in the sample. Stock is a nonnegative whole-unit count, with optional expected stock for optimistic checking. The script requires a fresh output directory, does not modify inputs and never connects to a store. It does not implement platform-specific import formats, variants, transactions, permissions or live inventory synchronization. Agree on matching rules before using real exports and recheck stock against a current export.
+
+This is an independent demonstration with fictional products.

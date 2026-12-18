@@ -1,0 +1,3 @@
+First attempt: uncertain; records saved: 1
+Retry same request: confirmed; receipt: R-1; records saved: 1
+Wrong receipt: uncertain; records saved: 1

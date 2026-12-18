@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead form receipt check</title>
+<style>
+:root{color-scheme:light;--ink:#172b28;--muted:#4a635c;--line:#d9e5df;--cream:#f7faf8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font:17px/1.55 system-ui,sans-serif;color:var(--ink)}
+main{max-width:920px;margin:auto;padding:46px 24px}h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-1.7px;margin:10px 0 15px;max-width:760px}
+header p{max-width:650px;color:var(--muted);margin:0}.label{font-size:13px;font-weight:700;color:#205c48;letter-spacing:.08em;text-transform:uppercase}
+.flow{margin-top:28px;border:1px solid var(--line);background:#fff;border-radius:16px;overflow:hidden}
+.step{display:grid;grid-template-columns:1fr 150px 100px;gap:20px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}.step h2{font-size:18px;margin:0 0 4px}.step p{font-size:14px;color:var(--muted);margin:0}
+.state{font-size:14px;font-weight:750;padding:7px 10px;border-radius:8px;text-align:center}
+.hold{background:#fff1d6;color:#704b08}.yes{background:#d9f5e6;color:#17543c}.count{font-size:26px;font-weight:750;text-align:center}.count small{font-size:11px;display:block;font-weight:500;color:var(--muted)}
+.summary{background:#173d33;color:#fff;border-radius:15px;margin:22px 0;padding:22px 25px;display:flex;align-items:center;gap:20px}.summary b{font-size:42px;line-height:1}.summary p{margin:0;max-width:540px}
+footer{font-size:13px;color:var(--muted)}a{color:#205c48;font-weight:650}
+@media(max-width:600px){main{padding:26px 16px}.step{grid-template-columns:1fr 85px;gap:12px;padding:15px}.state{grid-row:2;grid-column:1;text-align:left}.count{grid-row:1/3;grid-column:2}.summary{gap:14px}}
+</style>
+<main>
+<header><div class="label">Local JavaScript demonstration · Fictional enquiry</div>
+<h1>Did the contact form really send?</h1>
+<p>The server saved a lead, but its response failed. A retry confirms the same enquiry without creating another one.</p></header>
+<div class="flow" role="list" aria-label="Actual demo execution results">
+<section class="step" role="listitem"><div><h2>First request</h2><p>HTTP 503 after the server saves the lead.</p></div><span class="state hold">Not confirmed</span><div class="count">1<small>saved lead</small></div></section>
+<section class="step" role="listitem"><div><h2>Retry using the original ID</h2><p>Matching receipt R-1 arrives.</p></div><span class="state yes">Confirmed</span><div class="count">1<small>saved lead</small></div></section>
+<section class="step" role="listitem"><div><h2>Wrong receipt</h2><p>HTTP 200 identifies another submission.</p></div><span class="state hold">Not confirmed</span><div class="count">1<small>saved lead</small></div></section>
+</div>
+<div class="summary"><b>7/7</b><p>Local tests passed, including retry recovery, concurrent duplicates, invalid input and incorrect receipts.</p></div>
+<footer>These are results from a loopback HTTP test, not client data or a live website. <a href="trace.txt">Read the actual execution trace.</a></footer>
+</main></html>

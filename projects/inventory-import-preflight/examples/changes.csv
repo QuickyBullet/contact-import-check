@@ -1,0 +1,9 @@
+sku,new_stock,expected_stock
+0074,0,12
+74,6,6
+BAG-01,4,8
+BAG-01,9,8
+TEE-M,5,14
+TEE-L,13,11
+MISSING,2,
+HAT-01,-1,3
