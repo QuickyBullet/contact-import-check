@@ -12,6 +12,12 @@ See [the five rows worth checking](preview/review.csv) right on GitHub. For the 
 
 The [proposed additions](preview/ready.csv) exclude all ambiguous rows. [Review items](preview/review.csv) contain the reason for each hold. The [complete log](preview/decisions.csv) accounts for every incoming ID, including skipped records. Original files are read only.
 
+## What this means for your next CRM import
+
+Before committing a spreadsheet to a CRM, review what would be added, what is already present, and what needs a human decision. This demo produces that dry-run evidence without touching the source files or any live CRM.
+
+**Verified locally:** all 10 tests passed on Python 3.13, including a repeated import, ambiguous shared inboxes, conflicting identities and parity with the checked-in report.
+
 ## Three checks to try
 
 - **One shared inbox.** S03 and S07 have different names. Both stay on hold. Row order does not break the tie.
