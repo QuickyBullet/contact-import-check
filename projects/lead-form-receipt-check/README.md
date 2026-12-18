@@ -4,7 +4,7 @@ Your site says “message sent.” Did the lead actually arrive?
 
 A form that shows success when the server returns an error or an unrelated response can hide lost enquiries. This local JavaScript demonstration checks the server's receipt before confirming a submission. If a request was saved but its reply failed, a retry reuses the same submission ID.
 
-[Browse all eight projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md) · [Automated checks](https://github.com/QuickyBullet/contact-import-check/actions/workflows/lead-form-receipt-check.yml)
+[Browse the full project portfolio](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md) · [Automated checks](https://github.com/QuickyBullet/contact-import-check/actions/workflows/lead-form-receipt-check.yml)
 
 ## One request, two attempts
 
