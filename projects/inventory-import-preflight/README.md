@@ -26,7 +26,7 @@ For a later check, choose a fresh catalog under **Did the counts land?** and sel
 
 This Python tool checks a store's fictional catalog against a stock-change CSV **before** any update. Exact SKU strings stay intact, repeated product updates are held, and a stale expected stock count is flagged rather than overwritten.
 
-[Browse all eight projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md) · [Automated checks](https://github.com/QuickyBullet/contact-import-check/actions/workflows/inventory-import-preflight.yml)
+[Browse the full project portfolio](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md) · [Automated checks](https://github.com/QuickyBullet/contact-import-check/actions/workflows/inventory-import-preflight.yml)
 
 ## Did the stock update stick?
 
