@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Import review • 50,000 rows</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#153739;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:32px 22px}header,.tools,.row,.kpis,.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.045em;line-height:1.2}h2{font-size:19px;letter-spacing:-.03em}
+.mark{font-size:11px;letter-spacing:.14em;font-weight:800;color:#157162;margin-bottom:6px}small,p,label,footer{color:#516565;font-size:13px}
+button,select,input{font:inherit;border:1px solid #bbcdca;color:inherit;border-radius:7px;background:white;padding:8px 10px;max-width:100%}button,summary,select{cursor:pointer}button{font-size:14px;font-weight:600}button:hover,button:focus-visible{outline:2px solid #28a08a}.primary{background:#135b53;color:white;border-color:#135b53}
+section,details,.kpis>div{background:white;border:1px solid #d9e0db;border-radius:14px;padding:18px;margin-top:14px;min-width:0}
+summary{font-weight:650}details p{margin:10px 0;overflow-wrap:anywhere}.filters{justify-content:flex-start;margin:18px 0 0;align-items:end}label{display:grid;gap:4px;flex:1;min-width:132px;font-weight:600}select,input{font-size:14px;color:#153739;min-height:39px;min-width:0;width:100%}
+.kpis{gap:10px;align-items:stretch}.kpis>div{flex:1;min-width:155px;overflow-wrap:anywhere}.kpis b{display:block;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.04em}.kpis .lead{background:#103d3c;color:white}.lead small{color:#b4e3d6}.callout{background:#d8eee5;border:0;color:#113f39}.callout p{color:#2c544c;margin-top:4px}.callout strong{font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar{display:grid;grid-template-columns:minmax(0,1fr) 2fr minmax(65px,auto);gap:10px;align-items:center;margin-top:13px;font-size:13px;overflow-wrap:anywhere}.rail{border-radius:4px;background:#eff4f0}.rail span{display:block;height:12px;background:#1a8870;border-radius:4px}.rail .neg{background:#ad4735}.bar b{text-align:right}.plot{max-height:235px;overflow:auto}
+.scroll{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e1e9e4}th{background:#ecf2ee;position:sticky;top:0}td:last-child{font-weight:600}tr.review{color:#893610;background:#fff6e6}tr.duplicate{color:#21568a;background:#f0f6ff}section p{margin:6px 0 12px}footer{margin:18px 0}#err{font-weight:650;color:#a03719}#err:empty{display:none}[hidden]{display:none!important}
+@media(max-width:650px){main{padding:18px 12px}.grid{display:block}.kpis>div{min-width:42%;padding:12px;margin-top:6px}.filters{margin-bottom:9px}.kpis{gap:6px}section{padding:14px}.tools{gap:6px}}
+@media print{body{background:white}main{padding:0}.tools,details,button,.audit{display:none}.plot{max-height:none}section,.kpis{break-inside:avoid}.lead{color:black!important}.lead small{color:#333}*{print-color-adjust:exact}}
+
+button:disabled{opacity:.48;cursor:default}tr.Review{background:#fff4db;color:#834510}tr.Skip{background:#edf2f9;color:#315875}.tools{justify-content:flex-start;margin:12px 0}.scroll{max-height:490px}h2{margin-bottom:8px}.lead b{color:white}.filters input{width:100%}.filters button{margin-bottom:1px}#sources{overflow-wrap:anywhere}#explain{font-size:15px}#followStatus{margin:8px 0}summary{padding:3px}
+</style></head><body><main>
+<header><div><div class="mark" id="mode">OFFLINE IMPORT REVIEW</div><h1 id="title"></h1></div>
+<div class="tools"><button id="small">Small sample</button><button id="large" class="primary">Try 50,000 rows</button></div></header>
+<details id="files"><summary>Check your CSVs on this device</summary>
+<p id="guidance"></p><p>Use comma-separated UTF-8 files with matching incoming headers. Up to 50,000 data rows, 25 MB combined and 50 columns per CSV. Source files stay on your device. No online service or account needed.</p>
+<div class="filters"><label id="refLabel">Reference CSV<input id="reference" type="file" accept=".csv"></label>
+<label>Incoming CSVs (1–4)<input id="incoming" type="file" multiple accept=".csv"></label><button id="run" class="primary">Check files</button></div></details>
+<p id="err" role="alert"></p><noscript>Enable JavaScript to use this local tool.</noscript>
+<div id="results"><div id="metrics" class="kpis" aria-live="polite"></div>
+<section class="callout"><h2 id="focus"></h2><p id="explain"></p><p id="sources"></p></section>
+<section><div class="row"><h2>Decisions by incoming row</h2><div class="tools"><button id="ready" class="primary">Ready CSV</button><button id="review">Review CSV</button><button id="audit">Full log CSV</button></div></div>
+<p>Downloads cover all incoming files regardless of filters. Open IDs and SKUs as text in your spreadsheet to preserve leading zeros.</p>
+<div class="filters"><label>Decision<select id="filter"><option>Review</option><option>Ready</option><option>Skip</option><option>All</option></select></label><label>Search incoming rows<input type="search" id="query" placeholder="ID, value or reason"></label><button id="prev">Previous</button><button id="next">Next</button></div>
+<p id="range"></p><div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="records"></tbody></table></div></section>
+<section id="follow" hidden><h2>Did the counts land?</h2><p>Compare proposed updates to a fresh catalog with sku and current_stock. Sales or adjustments can also change the later count. This optional local check accepts up to 50,000 rows and 25 MB in a separate file.</p><div class="filters"><label>Later catalog<input id="later" type="file" accept=".csv"></label><button id="compare">Compare</button><button id="getLater" disabled>Download comparison</button></div><p id="followStatus" role="status"></p></section>
+<footer id="notes"></footer></div></main><script>
+'use strict';
+const stock=true,samples=["sku,product,current_stock\n0074,Ceramic mug,12\n74,Glass mug,6\nBAG-01,Travel bag,8\nTEE-M,T-shirt medium,16\nTEE-L,T-shirt large,11\nHAT-01,Cap,3\n","sku,new_stock,expected_stock\n0074,0,12\n74,6,6\nBAG-01,4,8\nBAG-01,9,8\nTEE-M,5,14\nTEE-L,13,11\nMISSING,2,\nHAT-01,-1,3\n","sku,product,current_stock\n0074,Ceramic mug,0\n74,Glass mug,6\nBAG-01,Travel bag,8\nTEE-M,T-shirt medium,16\nTEE-L,T-shirt large,12\nHAT-01,Cap,3\n","id,name,email,company\nC001,Avery Stone,avery@example.org,Delta Paper\nC002,Nora Lee,nora@example.org,Finch Books\nC003,Dev Patel,dev@example.org,Indigo Slate\n","id,name,email,company\nS01,Emery Hall,emery@example.org,Meadow Goods\nS02,Avery Stone,AVERY@example.org,Delta Paper\nS03,Sam Rivera,office@example.org,River Studio\nS04,Eden Carter,eden@example.org,Maple Goods\nS05,Emery Hall, emery@example.org ,Meadow Goods\nS06,Dev Patel,dev@example.org,Indigo Slate\nS07,Jamie Patel,office@example.org,River Studio\nS08,Nora Lee,nora@example.org,Juniper Works\nS09,June Park,,Forest Print\nS10,Alex Rose,alex+shop@example.org,East Street\nS11,Sol Reyes,sol@@example.org,Amber House\nS12,Emery Hall,eh@example.org,Northfield Design\n"];
+function parse(text,source,batch,headers,role){
+  let names;const lines=[];let cells=[],cell='',quoted=false,closed=false,line=1;
+  function finish(){if(cells.length>=50||cell.length>131072)throw Error('Too many columns or field too long.');cells.push(cell);cell='';closed=false}
+  function record(){
+    finish();
+    if(!names){
+      if(cells.length>50 || new Set(cells).size!==cells.length || cells.some(v=>!v.trim()) || !headers.every(k=>cells.includes(k)))
+        throw Error('File '+source+' - check required fields and unique headers (50 columns max).');
+      names=cells;
+      const layout=JSON.stringify(names);
+      if(batch[role] && batch[role]!==layout)throw Error('File '+source+' - use the same headers in the same order.');
+      batch[role]=layout;
+    }else{
+      if(cells.length!==names.length)throw Error('File '+source+', line '+line+' - wrong column count.');
+      if(--batch.left<0)throw Error('Exports exceed 50,000 total data rows.');
+      const values=Object.create(null);
+      names.forEach((n,i)=>values[n]=cells[i]);
+      lines.push({source,line,values});
+    }
+    cells=[];
+  }
+  text=text.replace(/^\uFEFF/,'');
+  for(let i=0;i<text.length;i++){
+    if(cell.length>131072)throw Error('Field too long.');
+    const c=text[i];
+    if(quoted){
+      if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}}
+      else{cell+=c;if(c==='\n'||(c==='\r'&&text[i+1]!=='\n'))line++}
+    }else if(c===',')finish();
+    else if(c==='\r'||c==='\n'){record();if(c==='\r'&&text[i+1]==='\n')i++;line++}
+    else if(c==='"'&&!cell&&!closed)quoted=true;
+    else if(closed||c==='"')throw Error('File '+source+', line '+line+' - check the quotation marks.');
+    else cell+=c;
+  }
+  if(quoted)throw Error('File '+source+' has an unclosed quote.');
+  if(cells.length||cell||closed)record();
+  if(!names)throw Error('File '+source+' needs a header.');
+  return lines;
+}
+
+function splitInput(stock,files){
+  if(files.length<2||files.length>5)throw Error('Choose one reference CSV and 1–4 incoming CSVs.');
+  const batch={left:50000};
+  const contacts=['id','name','email','company'];
+  const ref=parse(files[0],1,batch,stock?['sku','current_stock']:contacts,'baseline');
+  const incoming=files.slice(1).flatMap((s,i)=>parse(s,i+2,batch,stock?['sku','new_stock']:contacts,'incoming'));
+  if(!incoming.length)throw Error('No incoming rows.');
+  if(stock&&!ref.length)throw Error('Provide a current catalog.');
+  return {ref,incoming,columns:JSON.parse(batch.incoming)};
+}
+function outcome(r,key,status,reason,before='',after=''){
+  return {...r,key,status,reason,before,after};
+}
+function counts(data){
+  const c={Ready:0,Skip:0,Review:0};
+  for(const r of data)c[r.status]++;
+  return c;
+}
+const validSKU=s=>/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(s);
+const validQty=s=>/^(0|[1-9]\d{0,8})$/.test(s);
+function inventory({ref,incoming}){
+  const catalog=new Map(),freq=new Map();
+  for(const {values:v,line} of ref){
+    if(!validSKU(v.sku)||catalog.has(v.sku)||!validQty(v.current_stock))throw Error('Check catalog SKU or stock at line '+line+'. Use unique IDs.');
+    catalog.set(v.sku,v.current_stock);
+  }
+  for(const {values:v} of incoming)freq.set(v.sku,(freq.get(v.sku)||0)+1);
+  return incoming.map(r=>{
+    const {sku,new_stock:q,expected_stock:e=''}=r.values;
+    const before=catalog.get(sku);
+    const decide=(status,message)=>outcome(r,sku,status,message,before,q);
+    if(!validSKU(sku))return decide('Review','Invalid SKU');
+    if(before===undefined)return decide('Review','SKU missing from catalog');
+    if(freq.get(sku)>1)return decide('Review','Repeated SKU · all copies held');
+    if(!validQty(q)|| (e!==''&&!validQty(e)))return decide('Review','Invalid quantity');
+    if(q===before)return decide('Skip','Already at target');
+    if(e!==''&&e!==before)return decide('Review','Expected '+e+' · catalog changed');
+    return decide('Ready',e===''?'No expected count supplied':'Expected count matches');
+  });
+}
+const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase();
+const addr=v=>v.email.trim().toLowerCase();
+const person=v=>JSON.stringify([norm(v.name),norm(v.company)]);
+function validEmail(s){
+  const [local,domain,...extra]=s.split('@');
+  return !!(domain&&!extra.length&&s.length<=254&&local.length<=64&&
+    /^[a-z0-9._%+'-]+$/.test(local)&&!local.startsWith('.')&&!local.endsWith('.')&&!local.includes('..')&&
+    /\.[a-z]{2,63}$/.test(domain)&&domain.split('.').every(p=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(p)));
+}
+function contacts({ref,incoming}){
+  const groups=new Map(),people=new Map(),blocked=new Set(),ids=new Set();
+  for(const r of [...ref,...incoming]){
+    const v=r.values,email=addr(v),identity=person(v),id=norm(v.id);
+    const groupKey=(r.source===1?'ref:':'in:')+id;
+    if(!id||ids.has(groupKey))throw Error('Blank or repeated ID at file '+r.source+', line '+r.line+'. Incoming IDs must be unique across the batch.');
+    ids.add(groupKey);
+    if(!groups.has(email))groups.set(email,{old:[],fresh:[],identity,conflict:false,different:false});
+    const g=groups.get(email);
+    if(g.identity!==identity)g.conflict=true;
+    const extra=JSON.stringify(Object.keys(v).filter(k=>!['id','name','company','email','opt_out'].includes(k)).sort().map(k=>[k,v[k]]));
+    if(g.extra!==undefined&&g.extra!==extra)g.different=true;
+    g.extra=extra;
+    (r.source===1?g.old:g.fresh).push(r);
+    if(Object.hasOwn(v,'opt_out')&&!['false','no','0'].includes(norm(v.opt_out)))blocked.add(email);
+    if(norm(v.name)&&norm(v.company)){
+      if(!people.has(identity))people.set(identity,email);
+      if(people.get(identity)!==email)people.set(identity,null);
+    }
+  }
+  for(const g of groups.values())g.fresh.sort((a,b)=>a.values.id<b.values.id?-1:a.values.id>b.values.id?1:0);
+  return incoming.map(r=>{
+    const v=r.values,email=addr(v),g=groups.get(email),old=g.old[0];
+    const decide=(status,reason)=>outcome(r,v.id,status,reason,v.name,v.email);
+    if(!validEmail(email))return decide('Review','Missing or invalid email format');
+    if(blocked.has(email))return decide('Review','Opt-out or unclear opt-out flag for this address');
+    if(!norm(v.name)||!norm(v.company))return decide('Review','Missing name or company');
+    if(g.old.length>1||g.conflict)return decide('Review','Shared address or conflicting identity');
+    if(g.different)return decide('Review','Other fields differ for this email');
+    if(people.get(person(v))===null)return decide('Review','Same name and company · other address');
+    if(old)return decide('Skip','Existing ID '+old.values.id);
+    if(g.fresh[0]!==r)return decide('Skip','Same details as ID '+g.fresh[0].values.id);
+    if(Object.values(v).some(s=>/^\s*[=+@-]|[\x00-\x1f]/.test(s)))return decide('Review','Check spreadsheet-sensitive text');
+    return decide('Ready','New contact');
+  });
+}
+function check(stock,files){
+  const batch=splitInput(stock,files);
+  const rows=stock?inventory(batch):contacts(batch);
+  return {rows,columns:batch.columns,stock,total:batch.ref.length+rows.length,counts:counts(rows)};
+}
+function followup(results,text){
+  const ref=parse(text,1,{left:50000},['sku','current_stock'],'latest');
+  inventory({ref,incoming:[]});
+  const index=new Map(ref.map(r=>[r.values.sku,r.values.current_stock]));
+  return results.rows.filter(r=>r.status==='Ready').map(r=>{
+    const later=index.get(r.key);
+    return [r.key,r.before,r.after,Number(r.after)-Number(r.before),later??'',later===undefined?'Missing':later===r.after?'Match':'Check'];
+  });
+}
+function makeDemo(stock){
+  const count=stock?25000:10000;
+  const rows=stock?25000:40000;
+  const keys=stock?['sku','current_stock']:['id','name','email','company','opt_out'];
+  const fields=stock?['sku','new_stock','expected_stock']:keys;
+  const pad=a=>a.concat(Array.from({length:50-a.length},(_,i)=>'extra'+i)).join(',');
+  const csv=[pad(keys)];
+  for(let i=0;i<count;i++)csv.push((stock?'SKU-'+i+',8':'R'+i+',Person '+i+',p'+i+'@example.org,Books,no')+',x'.repeat(50-keys.length));
+  const files=[csv.join('\n')];
+  for(let j=0;j<4;j++){
+    const list=[pad(fields)];
+    for(let i=j*rows/4;i<(j+1)*rows/4;i++){
+      if(stock){
+        const n=i<24750?i:i-250;
+        const q=i<24000?10:i<24500?8:i<24750?4:9;
+        list.push('SKU-'+n+','+q+',8'+',x'.repeat(47));
+      }else{
+        const n=i<1000?i:i+10000;
+        const email=i>=39500?'shared'+Math.floor((i-39500)/2):'p'+n;
+        list.push('N'+i+',Person '+n+','+email+'@example.org,Books,'+(i>=39000&&i<39500?'yes':'no')+',x'.repeat(45));
+      }
+    }
+    files.push(list.join('\n'));
+  }
+  return files;
+}
+function output(result,which){
+  const selected=result.rows.filter(r=>which==='audit'||r.status===which);
+  if(which==='Ready'){
+    if(result.stock)return [['sku','new_stock'],...selected.map(r=>[r.key,r.after])];
+    return [result.columns,...selected.map(r=>result.columns.map(k=>['id','name','company','email'].includes(k)?r.values[k].trim():r.values[k]))];
+  }
+  return [['audit_file','audit_line','audit_status','audit_reason',...result.columns],...selected.map(r=>[r.source,r.line,r.status,r.reason,...result.columns.map(k=>r.values[k])])];
+}
+function cell(s){
+  const v=String(s);
+  return '"'+(typeof s==='string'&&/^\s*[=+@-]|^[\t\r\n]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
+}
+function encode(rows){return rows.map(row=>row.map(cell).join(',')).join('\r\n')}
+
+const $=id=>document.getElementById(id),say=(id,s)=>$(id).textContent=s;
+const labels=stock?['File / line','SKU','Current','Proposed','Decision','Reason']:['File / line','ID','Name','Email','Decision','Reason'];
+for(const text of labels){const th=document.createElement('th');th.textContent=text;$('head').append(th)}
+say('title',stock?'Which stock counts changed?':'Who should be added?');
+say('guidance',stock?'Reference catalog needs sku and current_stock. Incoming sheets need sku and new_stock. Add expected_stock to detect stale changes. Use whole numbers and unique catalog SKUs.':'Reference and incoming files need id, name, email and company. Include opt_out in every file that tracks it. Use unique incoming row IDs across the batch. A header-only reference is fine.');
+say('notes',stock?'Only proposed SKU and quantity are in Ready. Check the catalog again before importing. Repeated SKU rows stay on hold even if identical. No store is modified.':'An email format check cannot establish deliverability, ownership or consent. Map all suppression flags to opt_out before use. Missing opt_out columns provide no protection from opt-outs in those files. Confirm consent independently. The checker never writes to your CRM.');
+let current,page=0,comparison=[],version=0,latestVersion=0;
+function view(){
+  const term=$('query').value.trim().toLowerCase(),filter=$('filter').value;
+  const matches=current.rows.filter(r=>(filter==='All'||r.status===filter)&&(!term||[r.key,r.before,r.after,r.reason].join(' ').toLowerCase().includes(term)));
+  const offset=page*75;
+  say('range',(matches.length?(offset+1)+'–'+Math.min(offset+75,matches.length):'0')+' of '+matches.length.toLocaleString('en-US')+' matching rows');
+  $('prev').disabled=page===0;$('next').disabled=offset+75>=matches.length;
+  const body=$('records');body.replaceChildren();body.parentElement.parentElement.scrollTop=0;
+  for(const r of matches.slice(offset,offset+75)){
+    const tr=body.insertRow();tr.className=r.status;
+    for(const v of [r.source+' / '+r.line,r.key,r.before,r.after,r.status,r.reason])tr.insertCell().textContent=v;
+  }
+}
+function download(name,rows){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF',encode(rows)],{type:'text/csv;charset=utf-8'}));
+  a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function clearLater(){
+  latestVersion++;comparison=[];$('getLater').disabled=true;say('followStatus','');
+}
+function compare(text){
+  comparison=followup(current,text);
+  const n=flag=>comparison.filter(r=>r[5]===flag).length;
+  say('followStatus',n('Match')+' match · '+n('Check')+' different · '+n('Missing')+' missing');
+  $('getLater').disabled=false;
+}
+function display(files,names,kind){
+  current=check(stock,files);clearLater();$('later').value='';page=0;
+  $('metrics').replaceChildren();
+  const {Ready,Review,Skip}=current.counts;
+  for(const [label,n] of [['Total input',current.total],['Incoming',current.rows.length],['Ready',Ready],[stock?'Unchanged':'Skipped',Skip],['Review',Review]]){
+    const box=document.createElement('div'),small=document.createElement('small'),b=document.createElement('b');
+    small.textContent=label;b.textContent=n.toLocaleString('en-US');if(label==='Review')box.className='lead';box.append(small,b);$('metrics').append(box);
+  }
+  say('mode',kind==='local'?'YOUR FILES  /  OFFLINE':'FICTIONAL SAMPLE  /  OFFLINE');
+  say('sources',names.map((name,i)=>(i+1)+' = '+name).join('  ·  '));
+  say('focus',stock?'Review before changing stock':'Review before adding contacts');
+  say('explain',kind==='large'?(stock?'Search SKU-24500. Two rows request 4 and 9 units. All 250 conflicting pairs stay out of the proposed update.':'Search shared0@example.org. Two names share that inbox. The review list contains 500 rows in shared pairs and 500 opt-out flags.'):kind==='small'?(stock?'Search BAG-01 to find both counts. The fictional later catalog below shows one mismatch.':'Search office@example.org to see why two different people stay separate.'):'Every incoming row has one decision. Review flagged rows before using any proposed changes.');
+  $('query').value='';$('filter').value=Review?'Review':'All';$('results').hidden=false;$('files').open=false;$('follow').hidden=!stock;
+  if(stock&&kind==='small')compare(samples[2]);
+  say('err','');view();
+}
+function demo(large){
+  version++;$('reference').value='';$('incoming').value='';
+  display(large?makeDemo(stock):stock?samples.slice(0,2):samples.slice(3),large?['Reference','Batch A','Batch B','Batch C','Batch D']:['Reference','Incoming'],large?'large':'small');
+}
+async function read(files){
+  if(files.reduce((n,f)=>n+f.size,0)>25000000)throw Error('Over 25 MB combined.');
+  return Promise.all(files.map(async f=>new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())));
+}
+$('small').onclick=()=>demo(false);$('large').onclick=()=>demo(true);
+$('run').onclick=async()=>{
+  const id=++version;clearLater();$('results').hidden=true;say('err','');say('mode','READING LOCAL FILES');
+  try{
+    const files=[...$('reference').files,...$('incoming').files];
+    if(!$('reference').files.length||files.length<2||files.length>5)throw Error('Select one reference and 1–4 incoming files.');
+    const contents=await read(files);
+    if(id===version)display(contents,files.map(f=>f.name),'local');
+  }catch(e){if(id===version){say('mode','CHECK STOPPED');say('err',e.message)}}
+};
+for(const key of ['reference','incoming'])$(key).onchange=()=>{version++;$('results').hidden=true;clearLater();say('mode','SELECT FILES AND RUN CHECK')};
+$('later').onchange=clearLater;
+$('compare').onclick=async()=>{
+  clearLater();const id=latestVersion;
+  try{
+    if(!$('later').files.length)throw Error('Choose a later catalog.');
+    const [text]=await read([...$('later').files]);
+    if(id===latestVersion)compare(text);
+  }catch(e){if(id===latestVersion)say('followStatus',e.message)}
+};
+$('getLater').onclick=()=>download('stock-check',[['sku','before','proposed','delta','later','result'],...comparison]);
+for(const [id,which] of [['ready','Ready'],['review','Review'],['audit','audit']])$(id).onclick=()=>download(id,output(current,which));
+$('query').oninput=$('filter').onchange=()=>{page=0;view()};
+$('prev').onclick=()=>{page--;view()};$('next').onclick=()=>{page++;view()};
+demo(false);
+</script></body></html>

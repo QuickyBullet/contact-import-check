@@ -4,6 +4,28 @@ Sam and Jamie share an office inbox. If you remove duplicates by email alone, on
 
 **[All eight automation projects](https://github.com/QuickyBullet/webhook-relay-lab/blob/main/PORTFOLIO.md)** · [Inventory Import Preflight](projects/inventory-import-preflight) · [Lead Form Receipt Check](projects/lead-form-receipt-check)
 
+## Check five files on your own device
+
+[Download contacts.html](https://github.com/QuickyBullet/contact-import-check/raw/refs/heads/main/contacts.html) · [Inspect source](contacts.html)
+
+Open the downloaded HTML file in a modern browser with JavaScript enabled. Choose **Try 50,000 rows** to build the fictional test locally, or **Small sample** to start over. No installation or login is required.
+
+Use one reference CSV and one to four incoming CSVs. The batch accepts **50,000 data rows and 25 MB combined**, with up to **50 columns per file**. Use comma-separated UTF-8 files. Match the incoming headers and their order across files. File 1 is the reference. File numbers and line numbers in the log point to the original data. For multiline records, the line is the last physical line. Downloads include all incoming files regardless of the displayed filters. Import identifiers as text to preserve leading zeros. Keep files private and check results before importing.
+
+Run `node test_imports.cjs` from the repository root with Node 18+ to reproduce both capacity checks and the error cases.
+
+**Try searching for `shared0@example.org`.** Two different people use that inbox. Both stay out of the proposed additions. The 50,000-row example has 10,000 existing records and 40,000 incoming rows.
+
+| New candidates | Already present | Shared inbox rows | Opt-out rows |
+| ---: | ---: | ---: | ---: |
+| 38,000 | 1,000 | 500 | 500 |
+
+Supply `id,name,email,company` and map any suppression flag to `opt_out`. Give every incoming row a unique ID across files. A header-only reference works for a new list. The browser compares trimmed, case-insensitive emails and checks name and company before skipping a duplicate. It flags disagreements in extra fields and preserves those columns in candidate rows. Review matching rules for your data. This is an import screen, never proof of delivery or consent.
+
+If an opt-out field exists, only explicit `no`, `false` or `0` passes that check. Blank, unknown or affirmative flags block the entire address. A file without the column cannot carry this protection. Check suppression lists separately. No contacts are automatically merged or written into a CRM.
+
+## Original four-column Python example
+
 ![Contact list cleanup with four proposed additions, three matches and five rows for review](docs/overview.png)
 
 See [the five rows worth checking](preview/review.csv) right on GitHub. For the interactive version, choose **Code → Download ZIP**, extract it and open `preview/report.html` in a recent browser. Select **Review** to see the shared inbox. The report works offline with fictional contacts. No account or installation is needed to view it.
